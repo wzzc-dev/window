@@ -21,6 +21,21 @@ MoUI plan `docs/plans/active/linux-x11-backend.md` (no IME, no XDND
 drag-and-drop, clipboard limited to the `CLIPBOARD` selection with
 `UTF8_STRING` targets, monitor enumeration via XRandR, scale factor 1).
 
+### X11 acceptance evidence
+
+On 2026-12-13 the Linux package was exercised on x86_64 Ubuntu 24.04.3
+(`ubunutu2404`, kernel `6.8.0-147-generic`) against Xvfb 21.1.12 and headless
+Weston 13.0.0. `MOUI_LINUX_WINDOWING=x11` selected
+`x11 (MOUI_LINUX_WINDOWING)`, and `auto` with only `DISPLAY` set selected
+`x11 (auto)`. Forced Wayland and `auto` with `WAYLAND_DISPLAY` selected
+`wayland (MOUI_LINUX_WINDOWING)` and `wayland (auto)` when the client and
+compositor shared the same `XDG_RUNTIME_DIR`. Each leg presented
+(`present result=0`) and completed `ready` -> `destroy requested` ->
+`destroyed` -> `finished`; `moon test window/modules/window/linux --target
+native` passed 16/16. Raw logs are in the MoUI checkout under
+`artifacts/linux-x11-vm/` (ignored generated evidence). This is x86_64
+Xvfb/Weston evidence only; it makes no physical-display or arm64 claim.
+
 ---
 
 ## Cursor
